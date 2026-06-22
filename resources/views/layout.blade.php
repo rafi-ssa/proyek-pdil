@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +16,7 @@
 
         /* Navbar style */
         .navbar {
-            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
             transition: all 0.3s ease-in-out;
         }
 
@@ -44,8 +45,15 @@
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         /* Footer */
@@ -99,6 +107,13 @@
                             🚛 Jadwal Tangki
                         </a>
                     </li>
+
+                    <li class="nav-item mx-1">
+                        <a class="nav-link {{ request()->is('report*') ? 'active fw-bold text-warning' : '' }}"
+                            href="{{ route('report.index') }}">
+                            📊 Report
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -111,10 +126,11 @@
 
     {{-- ⚙️ Footer --}}
     <footer>
-        © {{ date('Y') }} SPBU App — Made with by  <a href="#">FADHIL</a>
+        © {{ date('Y') }} SPBU App — Made with by <a href="#">FADHIL</a>
     </footer>
 
     {{-- Script --}}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

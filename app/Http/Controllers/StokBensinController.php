@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\StokBensin;
 use App\Models\LogStok;
-use App\Models\JadwalTanki; 
+use App\Models\JadwalTanki;
 use Illuminate\Http\Request;
 
 class StokBensinController extends Controller
@@ -99,9 +99,13 @@ class StokBensinController extends Controller
             ->get();
 
         return view('dashboard', compact(
-            'stokBensin', 'totalStok',
-            'labels', 'data',
-            'labelsLog', 'masuk', 'keluar',
+            'stokBensin',
+            'totalStok',
+            'labels',
+            'data',
+            'labelsLog',
+            'masuk',
+            'keluar',
             'jadwalTruk'
         ));
     }

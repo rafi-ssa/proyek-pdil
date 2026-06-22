@@ -47,14 +47,14 @@
                         <td>{{ $stok->kapasitas_tangki }}</td>
                         <td>
                             @php
-                                $persentase = $stok->kapasitas_tangki > 0 ? ($stok->total_stok / $stok->kapasitas_tangki) * 100 : 0;
+                            $persentase = $stok->kapasitas_tangki > 0 ? ($stok->total_stok / $stok->kapasitas_tangki) * 100 : 0;
                             @endphp
                             @if($persentase >= 75)
-                                <span class="badge bg-success">Aman</span>
+                            <span class="badge bg-success">Aman</span>
                             @elseif($persentase >= 40)
-                                <span class="badge bg-warning text-dark">Menurun</span>
+                            <span class="badge bg-warning text-dark">Menurun</span>
                             @else
-                                <span class="badge bg-danger">Hampir Habis</span>
+                            <span class="badge bg-danger">Hampir Habis</span>
                             @endif
                         </td>
                     </tr>
@@ -71,32 +71,32 @@
         </div>
         <div class="card-body">
             @if($jadwalTruk->isEmpty())
-                <p class="text-muted">Belum ada jadwal kedatangan truk tangki.</p>
+            <p class="text-muted">Belum ada jadwal kedatangan truk tangki.</p>
             @else
-                <table class="table table-bordered table-striped">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>No</th>
-                            <th>Supir</th>
-                            <th>Plat Truk</th>
-                            <th>Tanggal Kedatangan</th>
-                            <th>Jenis BBM</th>
-                            <th>Jumlah (L)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        @foreach($jadwalTruk as $index => $truk)
-                        <tr>
-                            <td>{{ $index + 1 }}</td>
-                            <td>{{ $truk->supir ?? '-' }}</td>
-                            <td>{{ $truk->plat_truk ?? '-' }}</td> <!-- ✅ ini fix-nya -->
-                            <td>{{ \Carbon\Carbon::parse($truk->tanggal_kedatangan)->format('d M Y H:i') }}</td>
-                            <td>{{ $truk->stok->jenis_bbm ?? '-' }}</td>
-                            <td>{{ $truk->jumlah ?? 0 }}</td>
-                        </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>No</th>
+                        <th>Supir</th>
+                        <th>Plat Truk</th>
+                        <th>Tanggal Kedatangan</th>
+                        <th>Jenis BBM</th>
+                        <th>Jumlah (L)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($jadwalTruk as $index => $truk)
+                    <tr>
+                        <td>{{ $index + 1 }}</td>
+                        <td>{{ $truk->supir ?? '-' }}</td>
+                        <td>{{ $truk->plat_truk ?? '-' }}</td> <!-- ✅ ini fix-nya -->
+                        <td>{{ \Carbon\Carbon::parse($truk->tanggal_kedatangan)->format('d M Y H:i') }}</td>
+                        <td>{{ $truk->stok->jenis_bbm ?? '-' }}</td>
+                        <td>{{ $truk->jumlah ?? 0 }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
             @endif
         </div>
     </div>
@@ -121,7 +121,9 @@
         options: {
             responsive: true,
             scales: {
-                y: { beginAtZero: true }
+                y: {
+                    beginAtZero: true
+                }
             }
         }
     });

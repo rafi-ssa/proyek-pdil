@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StokBensinController;
 use App\Http\Controllers\LogStokController;
 use App\Http\Controllers\JadwalTankiController;
+use App\Http\Controllers\ReportController;
 
 // Halaman utama langsung ke dashboard
 Route::get('/', function () {
@@ -29,3 +30,6 @@ Route::post('/stok/{id}/kurang', [LogStokController::class, 'kurangStok'])->name
 // ===============  JADWAL TANKI TRUK  ================
 // ====================================================
 Route::resource('jadwal-tanki', JadwalTankiController::class);
+
+Route::get('/report', [ReportController::class, 'index'])->name('report.index');
+Route::get('/report/pdf', [ReportController::class, 'pdf'])->name('report.pdf');
